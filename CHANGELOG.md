@@ -1,3 +1,5 @@
+## [1.14.11](https://github.com/doberkofler/web_plsql/compare/v1.14.10...v1.14.11) (2026-12-08)
+
 ## [1.14.10](https://github.com/doberkofler/web_plsql/compare/v1.14.9...v1.14.10) (2026-11-30)
 
 ## [1.14.9](https://github.com/doberkofler/web_plsql/compare/v1.14.8...v1.14.9) (2026-11-19)
