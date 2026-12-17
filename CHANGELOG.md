@@ -1,3 +1,9 @@
+# [1.15.0](https://github.com/doberkofler/web_plsql/compare/v1.14.11...v1.15.0) (2026-12-17)
+
+### Bug Fixes
+
+* **security:** isolate authorization cache by handler and validation function ([9bc3ebe](https://github.com/doberkofler/web_plsql/commit/9bc3ebe09fbc60346413066be1a05f5a2f1f81e3))
+
 ## [1.14.11](https://github.com/doberkofler/web_plsql/compare/v1.14.10...v1.14.11) (2026-12-08)
 
 ## [1.14.10](https://github.com/doberkofler/web_plsql/compare/v1.14.9...v1.14.10) (2026-11-30)
