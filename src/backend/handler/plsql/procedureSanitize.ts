@@ -8,11 +8,9 @@ import {errorToString} from '../../util/errorToString.ts';
 import {OWA_RESOLVED_NAME_MAX_LEN} from '../../../common/constants.ts';
 import type {Connection, Result, BindParameters} from 'oracledb';
 import type {configPlSqlHandlerType, ProcedureNameCache} from '../../types.ts';
-import {Cache} from '../../util/cache.ts';
+import type {Cache} from '../../util/cache.ts';
 
 const DEFAULT_EXCLUSION_LIST = ['sys.', 'dbms_', 'utl_', 'owa_', 'htp.', 'htf.', 'wpg_docload.', 'ctxsys.', 'mdsys.'];
-
-const validationFunctionCache = new Cache<{valid: boolean}>();
 
 /**
  * Resolve the procedure name using dbms_utility.name_resolve.
@@ -144,11 +142,7 @@ export const sanitizeProcName = async (
 
 	// Check request validation function
 	if (options.requestValidationFunction && options.requestValidationFunction.length > 0) {
-		// Note: We might want to scope this cache too, but for now let's focus on the procedure name cache.
-		// The original code used a global cache for this.
-		// For strict correctness, we should probably verify the *resolved* name,
-		// but legacy behavior checks the input name.
-		const valid = await requestValidationFunction(finalProcName, options.requestValidationFunction, databaseConnection);
+		const valid = await requestValidationFunction(finalProcName, options.requestValidationFunction, databaseConnection, procedureNameCache.validation);
 		if (!valid) {
 			const error = `Procedure name "${procName}" is not valid according to the request validation function "${options.requestValidationFunction}"`;
 			/* v8 ignore start */
@@ -240,13 +234,18 @@ const loadRequestValid = async (procName: string, requestValidationFunction: str
  * @param procName - The procedure name.
  * @param validationFunction -  The request validation function.
  * @param databaseConnection - The database connection
- * @returns Promise resolving to final procedure name.
+ * @param validationFunctionCache - Authorization decisions for this handler.
+ * @returns Whether the validation function permits the procedure.
  */
-const requestValidationFunction = async (procName: string, validationFunction: string, databaseConnection: Connection): Promise<boolean> => {
+const requestValidationFunction = async (
+	procName: string,
+	validationFunction: string,
+	databaseConnection: Connection,
+	validationFunctionCache: Cache<boolean>,
+): Promise<boolean> => {
 	debug('requestValidationFunction', procName, validationFunction);
 
-	// calculate the key
-	const key = procName.toLowerCase();
+	const key = JSON.stringify([validationFunction.toLowerCase(), procName.toLowerCase()]);
 
 	// lookup in the cache
 	const cacheEntry = validationFunctionCache.get(key);
@@ -259,7 +258,7 @@ const requestValidationFunction = async (procName: string, validationFunction: s
 		}
 		/* v8 ignore stop */
 
-		return cacheEntry.valid;
+		return cacheEntry;
 	}
 
 	// load from database
@@ -272,7 +271,7 @@ const requestValidationFunction = async (procName: string, validationFunction: s
 	const valid = await loadRequestValid(procName, validationFunction, databaseConnection);
 
 	// add to the cache
-	validationFunctionCache.set(key, {valid});
+	validationFunctionCache.set(key, valid);
 
 	return valid;
 };

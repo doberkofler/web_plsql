@@ -5,7 +5,7 @@ import {sanitizeProcName} from '../../handler/plsql/procedureSanitize.ts';
 import {RequestError} from '../../handler/plsql/requestError.ts';
 import {OWAPageStream} from '../../handler/plsql/owaPageStream.ts';
 import {ProcedureError} from '../../handler/plsql/procedureError.ts';
-import {Cache} from '../../util/cache.ts';
+import {ProcedureNameCache} from './procedureNameCache.ts';
 import type {Connection} from 'oracledb';
 import type {configPlSqlHandlerType} from '../../types.ts';
 
@@ -83,7 +83,7 @@ describe('handler/plsql coverage tests', () => {
 			const mockConn = {
 				execute: vi.fn<(...args: unknown[]) => unknown>().mockResolvedValue({outBinds: {resolved: 'PROC'}}),
 			} as unknown as Connection;
-			const procCache = new Cache<string>();
+			const procCache = new ProcedureNameCache();
 
 			// @ts-expect-error - testing null input
 			await expect(sanitizeProcName(null, mockConn, {} as configPlSqlHandlerType, procCache)).rejects.toThrow(/.*/u);
@@ -93,7 +93,7 @@ describe('handler/plsql coverage tests', () => {
 			const mockConn = {
 				execute: vi.fn<(...args: unknown[]) => unknown>().mockResolvedValue({outBinds: {resolved: ''}}),
 			} as unknown as Connection;
-			const procCache = new Cache<string>();
+			const procCache = new ProcedureNameCache();
 
 			await expect(sanitizeProcName('test', mockConn, {} as configPlSqlHandlerType, procCache)).rejects.toThrow('Could not resolve procedure name');
 		});
@@ -111,7 +111,7 @@ describe('handler/plsql coverage tests', () => {
 				exclusionList: [],
 				requestValidationFunction: 'check_valid',
 			} as unknown as configPlSqlHandlerType;
-			const cache = new Cache<string>();
+			const cache = new ProcedureNameCache();
 
 			await expect(sanitizeProcName('myproc', connection, options, cache)).rejects.toThrow(RequestError);
 		});

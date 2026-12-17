@@ -6,6 +6,7 @@ import debugModule from 'debug';
 const debug = debugModule('webplsql:handlerPlSql');
 
 import {processRequest} from './request.ts';
+import {ProcedureNameCache} from './procedureNameCache.ts';
 import {RequestError} from './requestError.ts';
 import {errorPage} from './errorPage.ts';
 import {Cache} from '../../util/cache.ts';
@@ -35,7 +36,7 @@ const requestHandler = async (
 	_next: NextFunction,
 	connectionPool: Pool,
 	options: configPlSqlType,
-	procedureNameCache: Cache<string>,
+	procedureNameCache: ProcedureNameCache,
 	argumentCache: Cache<argsType>,
 ): Promise<void> => {
 	try {
@@ -101,7 +102,7 @@ export const handlerWebPlSql = (
 ): WebPlSqlRequestHandler & {procedureNameCache: Cache<string>; argumentCache: Cache<argsType>} => {
 	debug('options', config);
 
-	const procedureNameCache = new Cache<string>();
+	const procedureNameCache = new ProcedureNameCache();
 	const argumentCache = new Cache<argsType>();
 
 	// Self-register with AdminContext

@@ -9,6 +9,7 @@ import {setExecuteCallback, type ExecuteCallback, createPool} from '../../util/o
 import type {Response} from 'express';
 import type {fileUploadType, configPlSqlHandlerType, argsType} from '../../types.ts';
 import type {Cache} from '../../util/cache.ts';
+import {ProcedureNameCache} from './procedureNameCache.ts';
 import type {Mock} from 'vitest';
 import type {Connection} from 'oracledb';
 
@@ -43,7 +44,7 @@ vi.mock('../../handler/plsql/owaPageStream.ts', () => {
 });
 
 describe('handler/plsql/procedure', () => {
-	let mockNameCache: Cache<string>;
+	let mockNameCache: ProcedureNameCache;
 	let mockArgCache: Cache<argsType>;
 	let mockConn: Connection;
 	let pool: any;
@@ -56,9 +57,8 @@ describe('handler/plsql/procedure', () => {
 		mockDeleteName = vi.fn<(...args: unknown[]) => unknown>();
 		mockDeleteArg = vi.fn<(...args: unknown[]) => unknown>();
 
-		mockNameCache = {
-			delete: mockDeleteName,
-		} as any;
+		mockNameCache = new ProcedureNameCache();
+		mockNameCache.delete = mockDeleteName;
 
 		mockArgCache = {
 			delete: mockDeleteArg,

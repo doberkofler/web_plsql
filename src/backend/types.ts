@@ -259,5 +259,5 @@ export type pageType = {
 	};
 };
 
-export type ProcedureNameCache = Cache<string>;
+export type {ProcedureNameCache} from './handler/plsql/procedureNameCache.ts';
 export type ArgumentCache = Cache<argsType>;
