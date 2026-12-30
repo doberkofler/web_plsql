@@ -1,15 +1,10 @@
 {
   "name": "webplsql_server",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
+  "private": true,
   "type": "module",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "main": "server.js",
   "dependencies": {
-    "web_plsql": "^1.2.0"
+    "oracledb": "26.2.0",
+    "web_plsql": "workspace:*"
   }
 }

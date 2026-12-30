@@ -1,1 +1,1 @@
-npm run ci
+pnpm run verify

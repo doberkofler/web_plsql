@@ -20,9 +20,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: 9
-          run_install: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -40,8 +37,8 @@ jobs:
       - name: Install Playwright Browsers & Deps
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run CI (lint, types, build, test, coverage)
-        run: npm run ci
+      - name: Verify
+        run: pnpm run verify
 
       - name: Coveralls GitHub Action
         uses: coverallsapp/github-action@v2

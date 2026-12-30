@@ -9,7 +9,7 @@ This project is a Node.js application using TypeScript and ES Modules (ESM).
 
 ### Core Commands
 
-*   **Install Dependencies**: `npm install`
+*   **Install Dependencies**: `pnpm install --frozen-lockfile`
 *   **Run All Tests**: `npm run test` (or `npm test`)
     *   Uses **Vitest** runner (`vitest run`).
     *   **Coverage**: Run `npm run test -- --coverage` to generate a coverage report.
@@ -26,13 +26,12 @@ This project is a Node.js application using TypeScript and ES Modules (ESM).
     *   Uses **Vite** to bundle the admin console.
 *   **Clean**: `npm run clean`
     *   Removes build artifacts and logs.
-*   **Full CI Check**: `npm run ci`
-    *   Runs clean, version check, build, lint, and coverage.
+*   **Full CI Check**: `pnpm run verify`
 
 ### Docker Commands
 
-*   **Build Image**: `npm run image-build`
-*   **Save Image**: `npm run image-save`
+*   **Build Image**: `pnpm run image-build` from the repository root.
+*   **Save Image**: `pnpm run image-save`
 
 ## 2. Code Style & Conventions
 
@@ -46,7 +45,7 @@ This project is a Node.js application using TypeScript and ES Modules (ESM).
 
 ### Package Management
 
-*   **Always Use Latest Versions**: When adding or updating dependencies, always use the latest stable versions available via `npm install package-name@latest`.
+*   **Always Use Latest Versions**: When adding or updating dependencies, use the latest stable versions via `pnpm add --save-exact package-name@latest`.
 *   **No Type Suppression**: Never use `@ts-ignore`, `// @ts-nocheck`, or `any` type.
     *   If a TypeScript/ESLint error cannot be resolved, fix the code instead of suppressing the error.
     *   **Exception**: Only if absolutely necessary, use `// @ts-expect-error` with a detailed explanation comment explaining why it was absolutely required.
@@ -153,7 +152,6 @@ The admin console is a Single Page Application (SPA) built with modern web techn
 - `npm run build:frontend` - Build the admin client bundle
 - `npm run build` - Alias for build:frontend
 - `npm run prepack` - Automatically builds before publishing
-- `npm run ci` - Runs full CI including build
 
 **Files Excluded from Linting/Type Checking**:
 - `src/frontend/lib/` - Build output directory (contains bundled JS/CSS)
@@ -302,7 +300,7 @@ describe('middleware', () => {
 6. **Verify**:
     *   Run `npm run lint` to fix formatting and type errors immediately.
     *   Run `npx vitest run tests/relevant.test.ts` to verify logic.
-7. **Finalize**: **ALWAYS** Run `npm run ci` to ensure the full suite passes. This is **MANDATORY** before finishing a task.
+7. **Finalize**: **ALWAYS** Run `pnpm run verify` to ensure the full suite passes. This is **MANDATORY** before finishing a task.
 
 ## 6. Project Structure
 

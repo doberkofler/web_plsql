@@ -1,0 +1,15 @@
+.git
+.github
+.husky
+.vscode
+node_modules
+**/node_modules
+coverage
+dist
+docs
+test-results
+tests
+dev
+*.log
+*.tgz
+**/.DS_Store
