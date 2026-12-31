@@ -1,11 +1,14 @@
-import type {KnipConfig} from 'knip';
+import {type KnipConfig} from 'knip';
 
 const config: KnipConfig = {
-	$schema: 'https://unpkg.com/knip@5/schema.json',
-	entry: ['src/backend/server/server.ts'],
-	project: ['src/backend/**/*.ts'],
+	$schema: 'https://unpkg.com/knip@6/schema.json',
+	workspaces: {
+		'.': {
+			entry: ['src/backend/server/server.ts'],
+			project: ['src/backend/**/*.ts'],
+		},
+	},
 	tailwind: false,
-	ignore: [],
 	ignoreDependencies: ['chart.js', 'tailwindcss', 'conventional-changelog-angular'],
 };
 

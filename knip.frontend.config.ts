@@ -1,11 +1,14 @@
-import type {KnipConfig} from 'knip';
+import {type KnipConfig} from 'knip';
 
 const config: KnipConfig = {
-	$schema: 'https://unpkg.com/knip@5/schema.json',
-	entry: [],
-	project: ['src/frontend/**/*.{ts,css}'],
-	ignore: [],
-	ignoreDependencies: ['express-static-gzip', 'conventional-changelog-angular', 'chalk', 'slice-ansi', 'string-width'],
+	$schema: 'https://unpkg.com/knip@6/schema.json',
+	workspaces: {
+		'.': {
+			entry: [],
+			project: ['src/frontend/**/*.{ts,css}'],
+		},
+	},
+	ignoreDependencies: ['conventional-changelog-angular'],
 };
 
 export default config;
