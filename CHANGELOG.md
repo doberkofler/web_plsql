@@ -1,3 +1,9 @@
+## [1.15.1](https://github.com/doberkofler/web_plsql/compare/v1.15.0...v1.15.1) (2026-12-31)
+
+### Bug Fixes
+
+* **knip:** scope project patterns to the root workspace and remove stale ignores ([2fbd087](https://github.com/doberkofler/web_plsql/commit/2fbd087d06d04a28f4189c6f998816f2d6f342f4))
+
 # [1.15.0](https://github.com/doberkofler/web_plsql/compare/v1.14.11...v1.15.0) (2026-12-17)
 
 ### Bug Fixes
